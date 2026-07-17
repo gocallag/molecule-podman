@@ -1,0 +1,11 @@
+- hosts: rocky9
+  tasks:
+    - assert:
+        that:
+          - "'dnf' in ansible_facts.packages"
+
+- hosts: ubuntu-2404
+  tasks:
+    - assert:
+        that:
+          - "'apt' in ansible_facts.packages"

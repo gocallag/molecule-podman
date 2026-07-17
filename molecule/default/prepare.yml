@@ -1,0 +1,12 @@
+- hosts: "ubuntu*"
+  gather_facts: false
+  tasks:
+    - name: Refresh apt cache Ubuntu container
+      raw: |
+        apt-get update
+    - name: Install Python inside Ubuntu container
+      raw: |
+        apt-get install -y python3
+    - name: Set correct Python interpreter for Ubuntu
+      set_fact:
+        ansible_python_interpreter: /usr/bin/python3
